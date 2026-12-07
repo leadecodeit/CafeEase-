@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CofeEase - Offline Coffee Ordering</title>
+<link rel="stylesheet" href="System.css">
+</head>
+<body>
+    <div class="login-container" id="loginPage">
+  <h1>☕ CafeEase</h1>
+  <h3>Welcome! Please Login</h3>
+
+  <div class="login-buttons">
+    <button onclick="showUserLogin()">User Login</button>
+    <button onclick="showAdminLogin()">Admin Login</button>
+  </div>
+
+  <div id="userLogin">
+    <h3>User Login</h3>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="userLogin()">Login</button>
+    <p id="loginMessage"></p>
+    <p>Don't have an account? <a href="#" onclick="showRegister()">Register</a></p>
+  </div>
+
+  <div id="register" style="display:none;">
+    <h3>Create Account</h3>
+    <input type="text" id="newUsername" placeholder="Create Username">
+    <input type="password" id="newPassword" placeholder="Create Password">
+    <button onclick="registerUser()">Register</button>
+  </div>
+
+  <div id="adminLogin" style="display:none;">
+    <h3>Admin Login</h3>
+    <input type="text" id="adminUser" placeholder="Admin Username">
+    <input type="password" id="adminPass" placeholder="Admin Password">
+    <button onclick="adminLogin()">Login as Admin</button>
+    <p id="adminMessage"></p>
+  </div>
+</div>
+<nav>
+  <h2>CafeEase ☕</h2>
+  <div class="nav-links">
+    <button onclick="showSection('home')">Home</button>
+    <button onclick="showSection('menu')">Menu</button>
+    <button onclick="showSection('records')">Records</button>
+    <button onclick="showSection('about')">About</button>
+  </div>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="section active">
+  <h1>Welcome to CafeEase</h1>
+  <p>Chase the Aroma, Own the Morning</p>
+  <button class="primary" onclick="showSection('menu')">Start Ordering →</button>
+  <div class="stats">
+    <p>Total Orders Today: <span id="totalOrdersCount">0</span></p>
+  </div>
+</section>
+
+<!-- MENU / SERVICES -->
+<section id="menu" class="section">
+  <h2>Our Coffee Menu</h2>
+  <div class="menu-grid" id="menuGrid"></div>
+  
+  <div class="transaction-form">
+    <h3>Transaction Form</h3>
+    <form id="orderForm" onsubmit="placeOrder(event)">
+      <label>Customer Name *</label>
+      <input type="text" id="custName" required placeholder="Juan Dela Cruz">
+      <span class="error" id="nameError"></span>
+
+      <label>Selected Items</label>
+      <ul id="cartList"><li style="color:gray;">No items yet</li></ul>
+
+      <label>Payment Method *</label>
+      <select id="payment" required>
+        <option value="">Select</option>
+        <option>Cash (Simulated)</option>
+        <option>GCash (Simulated)</option>
+      </select>
+
+      <h3 id="formTotal">Total: P0</h3>
+      <button type="submit" class="primary">Place Order</button>
+      <button type="button" onclick="clearCart()">Clear Cart</button>
+    </form>
+  </div>
+</section>
+
+<!-- CONFIRMATION -->
+<section id="confirmation" class="section">
+  <h2>✅ Order Confirmed!</h2>
+  <div id="confirmDetails" class="receipt"></div>
+  <button class="primary" onclick="showSection('records')">View Records</button>
+</section>
+
+<!-- RECORDS MANAGEMENT -->
+<section id="records" class="section">
+  <h2>Records Management</h2>
+  <input type="text" id="searchBox" placeholder="Search by name or reference..." onkeyup="searchRecords()">
+  <select id="filterStatus" onchange="searchRecords()">
+    <option value="">All Status</option>
+    <option>Pending</option>
+    <option>Completed</option>
+    <option>Cancelled</option>
+  </select>
+  <div id="recordsList"></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+  <h2>About CafeEase</h2>
+  <p><b>System:</b> CafeEase Offline Coffee Ordering System</p>
+  <p><b>Members:</b> [Lagay mo name mo]</p>
+  <p><b>Features:</b> Ordering, localStorage, search, update, delete</p>
+  <p><b>How to use:</b> 1. Browse Menu → 2. Add to cart → 3. Fill form → 4. Place order → 5. View in Records</p>
+  <p><b>Limitations:</b> Simulated payment only, data stored in current browser only (localStorage), no real SMS.</p>
+</section>
+
+<script src="System.js"></script>
+</body>
+</html>
