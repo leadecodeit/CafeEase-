@@ -1,71 +1,462 @@
+
+
+
+{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f3f0e8;
+    color: #343d35;
+    line-height: 1.6;
+}
+
+/* LOGIN PAGE */
+
 .login-container {
-  max-width: 400px;
-  margin: 60px auto;
-  padding: 30px;
-  background: white;
-  text-align: center;
-  border-radius: 15px;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    width: 90%;
+    max-width: 410px;
+    margin: 45px auto;
+    padding: 30px;
+    background: #fffefa;
+    border: 1px solid #e2dfd4;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(40, 50, 40, 0.08);
+    text-align: center;
 }
 
 .login-container h1 {
-  color: #6f4e37;
+    color: #536b58;
+    font-size: 29px;
+    margin-bottom: 5px;
+}
+
+.login-container h3 {
+    color: #77796e;
+    font-size: 16px;
+    margin: 12px 0;
+}
+
+.login-buttons {
+    display: flex;
+    gap: 8px;
+    margin: 20px 0;
+}
+
+.login-buttons button {
+    flex: 1;
+}
+
+#userLogin,
+#register,
+#adminLogin {
+    margin-top: 18px;
 }
 
 .login-container input {
-  width: 90%;
-  padding: 12px;
-  margin: 10px 0;
-  border: 1px solid #ccc;
-  border-radius: 8px;
+    width: 100%;
+    padding: 12px;
+    margin: 7px 0;
+    border: 1px solid #d6d6ca;
+    border-radius: 7px;
+    background: #faf9f4;
+    font-size: 14px;
 }
 
-.login-container button {
-  background: #6f4e37;
-  color: white;
-  border: none;
-  padding: 10px 18px;
-  margin: 5px;
-  border-radius: 8px;
-  cursor: pointer;
+.login-container input:focus {
+    outline: none;
+    border-color: #718a72;
 }
 
-.login-container button:hover {
-  background: #4b3325;
+/* BUTTONS */
+
+button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 7px;
+    background: #657d68;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.2s ease;
 }
+
+button:hover {
+    background: #4c634f;
+}
+
+.login-container a {
+    color: #a36e52;
+    text-decoration: none;
+}
+
+.login-container a:hover {
+    text-decoration: underline;
+}
+
+#loginMessage,
+#adminMessage {
+    color: #b34e43;
+    font-size: 13px;
+    margin: 8px 0;
+}
+
+/* HIDE SYSTEM BEFORE LOGIN */
+
 body:not(.logged-in) nav,
 body:not(.logged-in) .section {
-  display: none;
+    display: none;
 }
-body { margin:0; background:#fdf6e3;
- }
-nav { background:#6f4e37; color:white; padding:10px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
- }
-.nav-links button { background:transparent; border:1px solid white; color:white; margin:3px; padding:6px 12px; border-radius:8px; cursor:pointer; 
+
+/* NAVIGATION */
+
+nav {
+    background: #536b58;
+    color: #fffefa;
+    padding: 16px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
 }
-.section { display:none; padding:20px; max-width:900px; margin:auto; 
+
+nav h2 {
+    font-size: 23px;
+    font-weight: 600;
 }
-.section.active { display:block;
- }
-.menu-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); gap:15px; 
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
 }
-.card { background:white; border-radius:15px; padding:15px; text-align:center; cursor:pointer; border:1px solid #eee; transition:.2s;
- }
-.card:hover { transform:scale(1.03); box-shadow:0 5px 15px rgba(0,0,0,.1);
- }
-.card img { width:100%; height:100px; object-fit:cover; border-radius:10px; 
+
+.nav-links button {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.5);
+    color: white;
+    padding: 8px 14px;
 }
-.transaction-form { background:white; padding:20px; border-radius:15px; margin-top:20px;
- }
-input, select { width:100%; padding:10px; margin:5px 0 10px; border-radius:8px; border:1px solid #ccc; 
+
+.nav-links button:hover {
+    background: #e8e8d9;
+    color: #405343;
 }
-.primary { background:#6f4e37; color:white; border:none; padding:10px 18px; border-radius:10px; cursor:pointer;
- }
-.receipt { background:white; padding:20px; border:2px dashed #c9a86a; border-radius:15px;
- }
-.error { color:red; font-size:12px;
- }
-#recordsList .record { background:white; padding:15px; border-radius:12px; margin:10px 0; display:flex; justify-content:space-between; flex-wrap:wrap;
- }
-@media (max-width:600px){ nav { flex-direction:column; } .menu-grid{ grid-template-columns:1fr 1fr;
- } }
+
+/* MAIN SECTIONS */
+
+.section {
+    display: none;
+    max-width: 1050px;
+    width: 92%;
+    margin: 30px auto;
+    padding: 25px;
+}
+
+.section.active {
+    display: block;
+}
+
+.section h1,
+.section h2 {
+    color: #536b58;
+    margin-bottom: 14px;
+}
+
+/* HOME */
+
+#home {
+    background: #e6e9dc;
+    border-radius: 12px;
+    padding: 55px 25px;
+    text-align: center;
+}
+
+#home h1 {
+    font-size: 32px;
+    color: #435b49;
+}
+
+#home p {
+    color: #77796e;
+    margin: 12px 0 22px;
+    font-size: 16px;
+}
+
+.stats {
+    margin: 25px auto 0;
+    padding: 15px;
+    max-width: 350px;
+    background: #fffefa;
+    border-radius: 8px;
+}
+
+/* MENU */
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.card {
+    background: #fffefa;
+    border: 1px solid #e3e0d6;
+    border-radius: 10px;
+    padding: 13px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+}
+
+.card img {
+    width: 100%;
+    height: 155px;
+    object-fit: cover;
+    border-radius: 7px;
+}
+
+.card h3 {
+    color: #536b58;
+    margin: 10px 0 4px;
+}
+
+.card p {
+    color: #a36e52;
+    font-weight: bold;
+    margin: 5px 0;
+}
+
+.card small {
+    color: #898b80;
+}
+
+/* TRANSACTION FORM */
+
+.transaction-form {
+    background: #fffefa;
+    border: 1px solid #e3e0d6;
+    border-radius: 10px;
+    padding: 22px;
+    margin-top: 28px;
+}
+
+.transaction-form h3 {
+    color: #536b58;
+    margin-bottom: 15px;
+}
+
+.transaction-form label {
+    display: block;
+    margin-top: 12px;
+    font-weight: 600;
+    color: #555c52;
+}
+
+.transaction-form input,
+.transaction-form select {
+    display: block;
+    width: 100%;
+    padding: 11px;
+    margin-top: 6px;
+    border: 1px solid #d6d6ca;
+    border-radius: 7px;
+    background: #faf9f4;
+    font-size: 14px;
+}
+
+.error {
+    color: #b34e43;
+    font-size: 13px;
+}
+
+/* CART */
+
+#cartList {
+    background: #f3f0e8;
+    border-radius: 7px;
+    padding: 15px 30px;
+    margin: 8px 0;
+}
+
+#cartList li {
+    padding: 7px 0;
+    border-bottom: 1px solid #dddace;
+}
+
+#cartList button {
+    padding: 4px 10px;
+    margin-left: 5px;
+}
+
+#formTotal {
+    color: #a36e52;
+    margin: 15px 0;
+}
+
+/* PRIMARY BUTTON */
+
+.primary {
+    background: #657d68;
+    color: white;
+    padding: 11px 18px;
+}
+
+.primary:hover {
+    background: #435b49;
+}
+
+/* CONFIRMATION / RECEIPT */
+
+#confirmDetails {
+    background: #fffefa;
+    padding: 22px;
+    margin: 15px 0;
+    border: 1px solid #d9d8c9;
+    border-left: 4px solid #718a72;
+    border-radius: 8px;
+}
+
+.receipt p {
+    margin: 8px 0;
+}
+
+/* RECORDS */
+
+#searchBox,
+#filterStatus {
+    padding: 11px;
+    margin: 8px 5px 15px 0;
+    border: 1px solid #d6d6ca;
+    border-radius: 7px;
+    background: #fffefa;
+}
+
+#recordsList {
+    margin-top: 12px;
+}
+
+.record {
+    background: #fffefa;
+    border: 1px solid #e3e0d6;
+    border-radius: 9px;
+    padding: 17px;
+    margin: 12px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.record button {
+    margin: 3px;
+}
+
+.record button:last-child {
+    background: #a96758;
+}
+
+.record button:last-child:hover {
+    background: #8c4e43;
+}
+
+/* ABOUT */
+
+#about {
+    background: #e6e9dc;
+    border-radius: 10px;
+    padding: 25px;
+}
+
+#about p {
+    margin: 12px 0;
+    color: #555c52;
+}
+
+/* INPUT FOCUS */
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #718a72;
+}
+
+/* MOBILE VIEW */
+
+@media screen and (max-width: 600px) {
+
+    .login-container {
+        margin: 25px auto;
+        padding: 22px;
+    }
+
+    nav {
+        flex-direction: column;
+        text-align: center;
+        padding: 15px;
+    }
+
+    .nav-links {
+        justify-content: center;
+    }
+
+    .nav-links button {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+
+    .section {
+        width: 95%;
+        padding: 15px;
+        margin: 18px auto;
+    }
+
+    #home {
+        padding: 35px 15px;
+    }
+
+    #home h1 {
+        font-size: 25px;
+    }
+
+    .menu-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .card {
+        padding: 9px;
+    }
+
+    .card img {
+        height: 115px;
+    }
+
+    .card h3 {
+        font-size: 15px;
+    }
+
+    .transaction-form {
+        padding: 15px;
+    }
+
+    .record {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    #searchBox,
+    #filterStatus {
+        width: 100%;
+    }
+}
