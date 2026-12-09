@@ -1,13 +1,16 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CofeEase - Offline Coffee Ordering</title>
+<title>CafeEase - Coffee Ordering System</title>
 <link rel="stylesheet" href="System.css">
 </head>
 <body>
-    <div class="login-container" id="loginPage">
+
+<!-- LOGIN PAGE -->
+<div class="login-container" id="loginPage">
   <h1>☕ CafeEase</h1>
   <h3>Welcome! Please Login</h3>
 
@@ -16,22 +19,33 @@
     <button onclick="showAdminLogin()">Admin Login</button>
   </div>
 
+  <!-- USER LOGIN -->
   <div id="userLogin">
     <h3>User Login</h3>
-    <input type="text" id="username" placeholder="Username">
+    <input type="email" id="username" placeholder="Gmail Address">
     <input type="password" id="password" placeholder="Password">
     <button onclick="userLogin()">Login</button>
     <p id="loginMessage"></p>
-    <p>Don't have an account? <a href="#" onclick="showRegister()">Register</a></p>
+    <p>Don't have an account?
+      <a href="#" onclick="showRegister()">Register</a>
+    </p>
   </div>
 
+  <!-- USER REGISTRATION -->
   <div id="register" style="display:none;">
-    <h3>Create Account</h3>
-    <input type="text" id="newUsername" placeholder="Create Username">
+    <h3>Create Your Account</h3>
+    <input type="text" id="newName" placeholder="Full Name">
+    <input type="email" id="newEmail" placeholder="Gmail Address">
     <input type="password" id="newPassword" placeholder="Create Password">
-    <button onclick="registerUser()">Register</button>
+    <input type="password" id="confirmPassword" placeholder="Confirm Password">
+    <button onclick="registerUser()">Create Account</button>
+    <p id="registerMessage"></p>
+    <p>Already have an account?
+      <a href="#" onclick="showUserLogin()">Login</a>
+    </p>
   </div>
 
+  <!-- ADMIN LOGIN -->
   <div id="adminLogin" style="display:none;">
     <h3>Admin Login</h3>
     <input type="text" id="adminUser" placeholder="Admin Username">
@@ -40,31 +54,36 @@
     <p id="adminMessage"></p>
   </div>
 </div>
+
+<!-- NAVIGATION -->
 <nav>
   <h2>CafeEase ☕</h2>
   <div class="nav-links">
-    <button onclick="showSection('home')">Home</button>
-    <button onclick="showSection('menu')">Menu</button>
-    <button onclick="showSection('records')">Records</button>
-    <button onclick="showSection('about')">About</button>
+    <button id="homeNav" onclick="showSection('home')">Home</button>
+    <button id="menuNav" onclick="showSection('menu')">Menu</button>
+    <button id="recordsNav" onclick="showSection('records')">Records</button>
+    <button id="aboutNav" onclick="showSection('about')">About</button>
+    <button id="logoutButton" onclick="logout()" style="display:none;">Logout</button>
   </div>
 </nav>
 
 <!-- HOME -->
-<section id="home" class="section active">
+<section id="home" class="section">
   <h1>Welcome to CafeEase</h1>
   <p>Chase the Aroma, Own the Morning</p>
-  <button class="primary" onclick="showSection('menu')">Start Ordering →</button>
+  <button id="startOrderButton" class="primary" onclick="showSection('menu')">
+    Start Ordering →
+  </button>
   <div class="stats">
     <p>Total Orders Today: <span id="totalOrdersCount">0</span></p>
   </div>
 </section>
 
-<!-- MENU / SERVICES -->
+<!-- MENU -->
 <section id="menu" class="section">
   <h2>Our Coffee Menu</h2>
   <div class="menu-grid" id="menuGrid"></div>
-  
+
   <div class="transaction-form">
     <h3>Transaction Form</h3>
     <form id="orderForm" onsubmit="placeOrder(event)">
@@ -73,7 +92,9 @@
       <span class="error" id="nameError"></span>
 
       <label>Selected Items</label>
-      <ul id="cartList"><li style="color:gray;">No items yet</li></ul>
+      <ul id="cartList">
+        <li style="color:gray;">No items yet</li>
+      </ul>
 
       <label>Payment Method *</label>
       <select id="payment" required>
@@ -93,19 +114,25 @@
 <section id="confirmation" class="section">
   <h2>✅ Order Confirmed!</h2>
   <div id="confirmDetails" class="receipt"></div>
-  <button class="primary" onclick="showSection('records')">View Records</button>
+  <button class="primary" onclick="showSection('menu')">
+    Order Again
+  </button>
 </section>
 
-<!-- RECORDS MANAGEMENT -->
+<!-- ADMIN RECORDS -->
 <section id="records" class="section">
   <h2>Records Management</h2>
-  <input type="text" id="searchBox" placeholder="Search by name or reference..." onkeyup="searchRecords()">
+  <input type="text" id="searchBox"
+    placeholder="Search by name or reference..."
+    onkeyup="searchRecords()">
+
   <select id="filterStatus" onchange="searchRecords()">
     <option value="">All Status</option>
     <option>Pending</option>
     <option>Completed</option>
     <option>Cancelled</option>
   </select>
+
   <div id="recordsList"></div>
 </section>
 
@@ -113,10 +140,9 @@
 <section id="about" class="section">
   <h2>About CafeEase</h2>
   <p><b>System:</b> CafeEase Offline Coffee Ordering System</p>
-  <p><b>Members:</b> [Lagay mo name mo]</p>
-  <p><b>Features:</b> Ordering, localStorage, search, update, delete</p>
-  <p><b>How to use:</b> 1. Browse Menu → 2. Add to cart → 3. Fill form → 4. Place order → 5. View in Records</p>
-  <p><b>Limitations:</b> Simulated payment only, data stored in current browser only (localStorage), no real SMS.</p>
+  <p><b>Features:</b> User Registration, Login, Coffee Ordering, Records Management</p>
+  <p><b>Tagline:</b> Chase the Aroma, Own the Morning</p>
+  <p><b>Limitations:</b> Simulated payments and browser-based localStorage.</p>
 </section>
 
 <script src="System.js"></script>
