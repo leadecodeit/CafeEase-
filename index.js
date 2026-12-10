@@ -1,6 +1,6 @@
 
 
-// PALITAN MO ANG ADMIN ACCOUNT DITO
+
 const ADMIN_USERNAME = "cafeeaseadmin";
 const ADMIN_PASSWORD = "coffee2026";
 
